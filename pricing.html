@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing | SafeNest</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 3rem; }
+        .pricing-card { background-color: rgb(30, 41, 59); padding: 3rem 2rem; border-radius: 12px; text-align: center; transition: transform 0.3s; }
+        .pricing-card:hover { transform: translateY(-10px); }
+        .pricing-card h3 { font-size: 1.8rem; margin-bottom: 1rem; color: rgb(248, 250, 252); }
+        .price { font-size: 3rem; font-weight: 700; margin-bottom: 2rem; color: rgb(59, 130, 246); }
+        .features { list-style: none; margin-bottom: 3rem; padding: 0; }
+        .features li { margin-bottom: 1rem; color: rgb(148, 163, 184); font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">🛡️ SafeNest</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="alerts.html">Alerts</a></li>
+                <li><a href="logs.html">Activity Logs</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="dashboard-container">
+        <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem;">Choose Your Protection Plan</h2>
+        <p style="text-align: center; color: rgb(148, 163, 184); max-width: 600px; margin: 0 auto;">Transparent pricing for complete peace of mind.</p>
+        
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Starter</h3>
+                <div class="price">$9<span style="font-size: 1.2rem; color: rgb(148, 163, 184);">/mo</span></div>
+                <ul class="features">
+                    <li>Up to 2 Cameras</li>
+                    <li>7-Day Cloud Storage</li>
+                    <li>Standard Alerts</li>
+                    <li>Community Support</li>
+                </ul>
+                <a href="pricing.html" class="btn" style="display: block; width: 100%;">Select Plan</a>
+            </div>
+            
+            <div class="pricing-card" style="border: 2px solid rgb(59, 130, 246); position: relative;">
+                <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: rgb(59, 130, 246); padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; font-weight: bold; color: rgb(255, 255, 255);">Most Popular</div>
+                <h3>Professional</h3>
+                <div class="price">$19<span style="font-size: 1.2rem; color: rgb(148, 163, 184);">/mo</span></div>
+                <ul class="features">
+                    <li>Up to 5 Cameras</li>
+                    <li>30-Day Cloud Storage</li>
+                    <li>Priority Alerts</li>
+                    <li>AI Motion Detection</li>
+                </ul>
+                <a href="pricing.html" class="btn" style="display: block; width: 100%;">Select Plan</a>
+            </div>
+            
+            <div class="pricing-card">
+                <h3>Enterprise</h3>
+                <div class="price">$49<span style="font-size: 1.2rem; color: rgb(148, 163, 184);">/mo</span></div>
+                <ul class="features">
+                    <li>Unlimited Cameras</li>
+                    <li>1-Year Cloud Storage</li>
+                    <li>24/7 Professional Monitoring</li>
+                    <li>Custom Integrations</li>
+                </ul>
+                <a href="pricing.html" class="btn" style="display: block; width: 100%;">Contact Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="alert-panel"></div>
+    <script src="script.js"></script>
+</body>
+</html>
+

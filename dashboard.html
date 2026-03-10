@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SafeNest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">SafeNest</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="alerts.html">Alerts</a></li>
+                <li><a href="logs.html">Activity Logs</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="dashboard-container">
+        <div class="controls">
+            <h2>Live Camera Feeds</h2>
+            <div>
+                <label>Alert Sensitivity: </label>
+                <select class="sensitivity" style="padding: 5px; border-radius: 5px;">
+                    <option value="low">Low (Fewer Alerts)</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High (Frequent Alerts)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="camera-grid">
+            <div class="camera-card">
+                <img src="https://images.pexels.com/photos/277559/pexels-photo-277559.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Front Door" class="camera-feed">
+                <div class="camera-info">
+                    <span>Front Door</span>
+                    <span><span class="status-dot"></span> Live</span>
+                </div>
+            </div>
+            <div class="camera-card">
+                <img src="https://images.pexels.com/photos/2980955/pexels-photo-2980955.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Backyard" class="camera-feed">
+                <div class="camera-info">
+                    <span>Backyard</span>
+                    <span><span class="status-dot"></span> Live</span>
+                </div>
+            </div>
+            <div class="camera-card">
+                <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Living Room" class="camera-feed">
+                <div class="camera-info">
+                    <span>Living Room</span>
+                    <span><span class="status-dot"></span> Live</span>
+                </div>
+            </div>
+            <div class="camera-card">
+               <img src="https://dummyimage.com/600x400/1e293b/ef4444.png&text=SIGNAL+LOST+-+GARAGE" alt="Garage Offline" class="camera-feed" style="opacity: 0.8; filter: grayscale(100%);">
+                <div class="camera-info">
+                    <span>Garage</span>
+                    <span><span class="status-dot"></span> Live</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="alert-panel"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

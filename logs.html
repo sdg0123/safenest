@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Logs | SafeNest</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .log-table { width: 100%; border-collapse: collapse; margin-top: 2rem; background-color: rgb(30, 41, 59); border-radius: 12px; overflow: hidden; }
+        .log-table th, .log-table td { padding: 1.2rem; text-align: left; border-bottom: 1px solid rgb(51, 65, 85); }
+        .log-table th { background-color: rgb(15, 23, 42); color: rgb(248, 250, 252); font-weight: 600; }
+        .log-table tr:hover { background-color: rgb(51, 65, 85); }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">🛡️ SafeNest</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="alerts.html">Alerts</a></li>
+                <li><a href="logs.html">Activity Logs</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="dashboard-container">
+        <h2>Activity Logs</h2>
+        <table class="log-table">
+            <thead>
+                <tr>
+                    <th>Date & Time</th>
+                    <th>Camera Location</th>
+                    <th>Event Type</th>
+                </tr>
+            </thead>
+            <tbody class="log-body">
+            </tbody>
+        </table>
+    </section>
+
+    <script>
+        const logBody = document.querySelector('.log-body');
+        const logs = JSON.parse(localStorage.getItem('safeNestLogs')) || [];
+        
+        if (logs.length === 0) {
+            logBody.innerHTML = '<tr><td colspan="3" style="text-align: center; color: rgb(148, 163, 184);">No activity detected yet. Keep the dashboard open to generate logs.</td></tr>';
+        } else {
+            logs.forEach(log => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${log.timestamp}</td>
+                    <td><strong>${log.camera}</strong></td>
+                    <td style="color: ${log.type.includes('High') ? 'rgb(239, 68, 68)' : 'rgb(234, 179, 8)'};">${log.type}</td>
+                `;
+                logBody.appendChild(row);
+            });
+        }
+    </script>
+    
+    <div class="alert-panel"></div>
+    <script src="script.js"></script>
+</body>
+</html>
